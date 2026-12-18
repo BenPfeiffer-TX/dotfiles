@@ -1,0 +1,7 @@
+preload = /home/lars/Pictures/Wallpapers/3440/nersee_lake.jpg
+preload = /home/lars/Pictures/Wallpapers/2560/clouds_2.jpg
+
+wallpaper = DP-1, /home/lars/Pictures/Wallpapers/3440/nersee_lake.jpg
+wallpaper = DP-2, /home/lars/Pictures/Wallpapers/2560/clouds_2.jpg
+
+splash = false

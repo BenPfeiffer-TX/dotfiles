@@ -1,0 +1,51 @@
+" my .vimrc first configured 4/25/2024
+
+set number
+set hlsearch
+set ignorecase
+set incsearch
+set noswapfile
+set mouse=a
+
+call plug#begin()
+Plug 'rust-lang/rust.vim'
+Plug 'terryma/vim-smooth-scroll'
+Plug 'ap/vim-css-color'
+Plug 'tpope/vim-fugitive'
+Plug 'itchyny/lightline.vim'
+Plug 'tpope/vim-eunuch'
+Plug 'preservim/nerdtree'
+Plug 'sunegunn/vim-easy-align'
+Plug 'fatih/vim-go'
+call plug#end()
+
+" rust.vim functionality
+syntax enable
+filetype plugin indent on
+
+" lightline config
+set laststatus=2
+let g:lightline = {
+	\'colorscheme': 'seoul256',
+	\ }
+
+let g:lightline.enable = {
+	\'statusline': 1,
+	\'tabline': 0,
+	\ }
+
+
+
+"keymaps
+map ; :NERDTreeToggle<CR>
+inoremap jk <ESC>
+
+" Exit Vim if NERDTree is the only window remaining in the only tab.
+autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | call feedkeys(":quit\<CR>:\<BS>") | endif
+
+" Start NERDTree. If a file is specified, move the cursor to its window.
+autocmd StdinReadPre * let s:std_in=1
+autocmd VimEnter * NERDTree | if argc() > 0 || exists("s:std_in") | wincmd p | endif
+
+" Open the existing NERDTree on each new tab.
+autocmd BufWinEnter * if &buftype != 'quickfix' && getcmdwintype() == '' | silent NERDTreeMirror | endif

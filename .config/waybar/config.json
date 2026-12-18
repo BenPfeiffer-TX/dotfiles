@@ -1,0 +1,23 @@
+{
+  	"layer": "top",
+  	"modules-left": ["hyprland/workspaces"],
+  	"modules-center": ["hyprland/window"],
+  	"modules-right": ["clock"],
+    "hyprland/window": {
+        "max-length": 50,
+        "separate-outputs": true
+    },
+  	"hyprland/workspaces": {
+         "disable-scroll": true,
+         "on-click": "activate",
+         "format": "{name}",
+         "on-scroll-up": "hyprctl dispatch workspace m-1 > /dev/null",
+         "on-scroll-down": "hyprctl dispatch workspace m+1 > /dev/null"
+         },
+  	"clock": {
+        "interval": 60,
+        "format-alt": "{:%I:%M %p  %a, %d. %b}",
+        "format": "{:%I:%M %p  %a, %d. %b}",
+        "max-length": 25
+  	}
+  }
