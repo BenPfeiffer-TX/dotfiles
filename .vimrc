@@ -7,6 +7,12 @@ set incsearch
 set noswapfile
 set mouse=a
 
+if empty(glob('~/.vim/autoload/plug.vim'))
+  silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
+    \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
 call plug#begin()
 Plug 'rust-lang/rust.vim'
 Plug 'terryma/vim-smooth-scroll'
