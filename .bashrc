@@ -8,6 +8,14 @@ df -lH | grep -E 'Filesystem|/home' --color=never
 mv ~/Pictures/*.png ~/Pictures/Screenshots/ &> /dev/null
 mv ~/Pictures/*.jp* ~/Pictures/Screenshots/ &> /dev/null
 
+#include ~/go/bin in $PATH
+if command -v go >/dev/null 2>&1; then
+  gopath_bin="$(go env GOPATH)/bin"
+  case ":$PATH:" in
+    *":$gopath_bin:"*) ;;
+    *) export PATH="$PATH:$gopath_bin" ;;
+  esac
+fi
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
@@ -27,10 +35,6 @@ if [ -t 0 ]; then
 cbonsai -L 40 -M 5 -t 0.1 --screensaver
 fi
 . "$HOME/.cargo/env"
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/lars/.lmstudio/bin"
-# End of LM Studio CLI section
 
 
 export NVM_DIR="$HOME/.nvm"

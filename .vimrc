@@ -1,5 +1,6 @@
 " my .vimrc first configured 4/25/2024
 
+set clipboard=unnamedplus
 set number
 set hlsearch
 set ignorecase
@@ -14,6 +15,7 @@ if empty(glob('~/.vim/autoload/plug.vim'))
 endif
 
 call plug#begin()
+Plug 'dense-analysis/ale'
 Plug 'rust-lang/rust.vim'
 Plug 'terryma/vim-smooth-scroll'
 Plug 'ap/vim-css-color'
@@ -55,3 +57,29 @@ autocmd VimEnter * NERDTree | if argc() > 0 || exists("s:std_in") | wincmd p | e
 
 " Open the existing NERDTree on each new tab.
 autocmd BufWinEnter * if &buftype != 'quickfix' && getcmdwintype() == '' | silent NERDTreeMirror | endif
+
+
+function! KubeLinterCallback(buffer, lines) abort
+  let l:output = []
+  for l:line in a:lines
+    if l:line =~# 'check:'
+      call add(l:output, {
+      \ 'lnum': 1,
+      \ 'text': l:line,
+      \ 'type': 'W',
+      \})
+    endif
+  endfor
+  return l:output
+endfunction
+
+call ale#linter#Define('yaml', {
+\ 'name': 'kubelinter',
+\ 'executable': 'kube-linter',
+\ 'command': 'kube-linter lint %t',
+\ 'callback': 'KubeLinterCallback',
+\})
+
+let g:ale_linters = {
+\ 'yaml': ['kubelinter'],
+\}
